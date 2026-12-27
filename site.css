@@ -1,0 +1,61 @@
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#152731;--muted:#526168;--blue:#006da2;--line:#d3d9d8;--door:#018cc5;--boat:#0f93cc;--gutter:clamp(20px,6.2vw,92px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif}
+body{margin:auto;padding:0 var(--gutter);max-width:1392px;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover,summary:hover{color:var(--blue)}
+a:focus-visible,summary:focus-visible,.locale:focus-within{outline:3px solid var(--blue);outline-offset:4px;border-radius:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+header,footer,nav,.brand,.locale{display:flex;align-items:center}
+header{padding:24px 0;gap:36px;border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;gap:8px;font-size:1.48rem;letter-spacing:-.055em;font-weight:730}
+nav{gap:30px}
+header a,footer a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+header a[aria-current]{text-decoration:underline;color:var(--blue)}
+header,footer{font-size:.94rem;font-weight:500}
+.locale{position:relative;gap:6px;min-height:44px;font-size:.9rem;cursor:pointer}
+.locale select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:1rem;cursor:pointer}
+.hero,.help,.policy{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.3fr);gap:clamp(32px,4vw,72px)}
+.hero{align-items:center;padding:clamp(44px,5vw,84px) 0}
+h1,.help h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.5rem,4.6vw,4rem);letter-spacing:-.052em;line-height:1.09;text-wrap:balance}
+h1:lang(zh),h1:lang(ja),.help h2:lang(zh),.help h2:lang(ja){font-family:"Songti SC","Songti TC","Hiragino Mincho ProN",serif;font-weight:600;line-height:1.23;letter-spacing:-.04em}
+h1:lang(ko),.help h2:lang(ko){font-family:"AppleMyungjo",serif;font-weight:600;line-height:1.28}
+h1:lang(ja),h1:lang(ko){font-size:clamp(2.1rem,3.85vw,3.25rem)}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--blue)}
+.hero p,.policy .opening p{font-size:clamp(1rem,1.45vw,1.2rem);color:var(--muted);line-height:1.6;max-width:34ch;margin-top:24px;text-wrap:pretty}
+.pair{display:grid;grid-template-columns:2fr 3fr;align-items:stretch;gap:5px;background:transparent}
+.pair div{position:relative;min-width:0;overflow:hidden;border-radius:4px 4px 2px 2px;background:#daeaf1;isolation:isolate}
+.door{aspect-ratio:3/4;--hue:var(--door);--x:60%;--y:55%}
+.boat{--hue:var(--boat);--x:39.2%;--y:41.8%}
+.pair img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.pair i{display:block;position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);width:clamp(22px,2.5vw,32px);aspect-ratio:1;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #06283550}
+.pair div:after{position:absolute;content:"";bottom:0;left:0;width:100%;height:clamp(10px,1.12vw,16px);background:var(--hue)}
+.help,.policy{padding:clamp(38px,4vw,64px) 0 clamp(64px,6vw,120px);border-top:1px solid var(--line)}
+.help h2{font-size:clamp(1.85rem,2.9vw,2.8rem);letter-spacing:-.035em;margin-bottom:.4em}
+.email{display:inline-block;color:var(--blue);font-size:1.04rem;font-weight:500;overflow-wrap:anywhere;min-height:40px;padding:6px 0}
+.contact p{text-wrap:balance;max-width:31ch;font-size:.93rem;color:var(--muted);margin-top:6px}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;line-height:1.4;padding:19px 0;font-size:clamp(1rem,1.33vw,1.14rem);font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;flex:0 0 16px;height:16px;color:var(--blue)}
+details[open] summary:after{background-size:100% 1.5px,0 0}
+details[open] summary{color:var(--blue)}
+details p, .terms p{line-height:1.67;color:var(--muted);text-wrap:pretty}
+details p{margin:-4px 0 24px;padding-right:30px}
+.policy{border:0}
+.policy h1{font-size:clamp(2.35rem,4.2vw,3.7rem);overflow-wrap:anywhere;hyphens:auto}
+time{color:var(--muted);display:block;font-size:.85rem;margin-top:24px;letter-spacing:.03em}
+.terms section+section{margin-top:28px}
+.terms h2{font-weight:620;font-size:1.14rem;margin-bottom:6px}
+.terms .email{margin-top:8px}
+footer{justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:.86rem;flex-wrap:wrap}
+footer a{text-decoration:underline}
+@media(max-width:960px){:root{--gutter:5vw}.hero,.help,.policy{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:32px}.hero h1{font-size:4.8vw}.hero h1:lang(ja),.hero h1:lang(ko){font-size:4.1vw}.hero p{margin-top:16px}}
+@media(max-width:760px){:root{--gutter:clamp(20px,6vw,46px)}.hero,.help,.policy{grid-template-columns:1fr;gap:26px}header{padding:13px 0;gap:20px}nav{gap:18px}body[data-page=support] nav a:first-child,body[data-page=privacy] nav a:last-child{display:none}.hero{padding:38px 0 34px}.hero h1{font-size:clamp(2.3rem,9.9vw,3.3rem)}.hero h1:lang(ja),.hero h1:lang(ko){font-size:clamp(1.9rem,8.4vw,3rem)}.hero p,.policy .opening p{max-width:42ch}.help,.policy{padding:32px 0 48px;gap:18px}.contact p{max-width:44ch}.policy time{margin-top:12px}.terms{padding-top:8px}details p{padding-right:0}.help h2{margin-bottom:.18em}.contact p{margin-top:2px}.pair{gap:4px}footer{padding:12px 0 20px}}
+@media(max-width:540px){header{gap:17px}.locale{min-width:44px;justify-content:flex-end}.locale #name{display:none}.brand{font-size:1.24rem;gap:5px}.brand img{width:30px}.hero{padding-top:32px}nav{font-size:.88rem}}
+@media(max-width:370px){header{gap:10px}nav{font-size:.81rem}.brand{font-size:1.13rem}.brand img{width:26px}.hero h1{font-size:2rem}.hero h1:lang(ja),.hero h1:lang(ko){font-size:1.74rem}.email{font-size:1rem}footer{font-size:.74rem}.policy h1{font-size:2.12rem}}
+@media(forced-colors:active){summary:after{content:"+"}details[open] summary:after{content:"−"}}
